@@ -154,10 +154,13 @@ em{font-style:italic;font-weight:500}
 .cmp-col li{position:relative;padding-left:30px;font-size:.96rem}
 .cmp-col li::before{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700}
 .cmp-tag{margin:0 0 14px;font-family:var(--f-head);font-weight:600;font-size:1.1rem;color:var(--ink)}
-.cmp-them{background:#fff;border:1px solid var(--line)}
+.cmp-them{background:#f7f7f9;border:1px solid var(--line)}
+.cmp-them .cmp-tag{color:var(--muted)}
+.compare-close{text-align:center;margin:20px 0 0;font-size:1.08rem;color:var(--ink-2)}
+.compare-close strong{color:var(--ink)}
 .cmp-them li{color:var(--muted)}
 .cmp-them li::before{content:"\2013";background:#eeedf3;color:var(--muted)}
-.cmp-emma{background:linear-gradient(160deg,#f1ebff,#ffeef6);border:1px solid #e3dbff}
+.cmp-emma{background:linear-gradient(160deg,#f1ebff,#ffeef6);border:1px solid #e3dbff;box-shadow:0 24px 60px -36px rgba(109,74,255,.55)}
 .cmp-emma li{color:var(--ink)}
 .cmp-emma li::before{content:"\2713";background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff}
 
@@ -324,7 +327,7 @@ em{font-style:italic;font-weight:500}
   .pains{grid-template-columns:repeat(3,1fr)}
   .jobs{grid-template-columns:1fr 1fr}
   .fit{grid-template-columns:1fr 1fr}
-  .compare-grid{grid-template-columns:1fr 1fr}
+  .compare-grid{grid-template-columns:1fr 1.7fr;align-items:stretch}
   .industries{grid-template-columns:repeat(3,1fr)}
   .industries li{min-height:240px}
   .testimonial{grid-template-columns:420px 1fr;gap:40px;align-items:center}
