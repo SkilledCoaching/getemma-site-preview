@@ -1,15 +1,3 @@
-// Rotating industry word in the hero
-(function () {
-  var el = document.querySelector('.rot-word');
-  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var words = ['solar and battery', 'HVAC', 'trades', 'construction', 'professional services'];
-  var i = 0;
-  setInterval(function () {
-    el.classList.add('out');
-    setTimeout(function () { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove('out'); }, 350);
-  }, 2600);
-})();
-
 // Real call player with transcript (capped at 2:00, as on the current site)
 (function () {
   var lines = [
