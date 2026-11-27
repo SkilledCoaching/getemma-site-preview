@@ -1,3 +1,6 @@
+document.documentElement.classList.add('js');
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Real call player with transcript (capped at 2:00, as on the current site)
 (function () {
   var lines = [
@@ -43,8 +46,14 @@
   }
   computeStarts();
   audio.addEventListener('loadedmetadata', computeStarts);
+  var started = false;
+  function startSync() {
+    if (started) return; started = true;
+    els.forEach(function (e, i) { if (i > 0) e.classList.add('pending'); });
+    box.classList.add('playing');
+  }
   btn.addEventListener('click', function () {
-    if (audio.paused) { audio.play(); icon.setAttribute('d', PAUSE); btn.setAttribute('aria-label', 'Pause the call'); }
+    if (audio.paused) { startSync(); audio.play(); icon.setAttribute('d', PAUSE); btn.setAttribute('aria-label', 'Pause the call'); }
     else { audio.pause(); icon.setAttribute('d', PLAY); btn.setAttribute('aria-label', 'Play the call'); }
   });
   bar.addEventListener('click', function (e) {
@@ -59,6 +68,7 @@
     for (var i = 0; i < starts.length; i++) if (audio.currentTime >= starts[i]) a = i;
     if (a !== last) {
       els[last].classList.remove('active'); els[a].classList.add('active');
+      for (var k = 0; k <= a; k++) if (els[k].classList.contains('pending')) { els[k].classList.remove('pending'); els[k].classList.add('appear'); }
       box.scrollTo({ top: els[a].offsetTop - box.offsetTop - 40, behavior: 'smooth' });
       last = a;
     }
@@ -68,12 +78,20 @@
 
 // Fade-up on scroll
 (function () {
+  document.querySelectorAll('.section .h2, .section .sub, .section .display-sm').forEach(function (e) {
+    if (!e.closest('.reveal')) e.classList.add('reveal');
+  });
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
-  items.forEach(function (e) { io.observe(e); });
+  items.forEach(function (e) {
+    var sib = e.parentElement ? [].filter.call(e.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+    var i = sib.indexOf(e);
+    if (sib.length > 1 && i > 0) e.style.setProperty('--d', Math.min(i, 6) * 90 + 'ms');
+    io.observe(e);
+  });
 })();
 
 // Sticky mobile CTA: show after the hero, hide while the opt-in form is on screen
@@ -85,4 +103,92 @@
   new IntersectionObserver(function (en) { formVisible = en[0].isIntersecting; update(); }).observe(optin);
   function update() { cta.classList.toggle('show', window.scrollY > 600 && !formVisible); }
   window.addEventListener('scroll', update, { passive: true });
+})();
+
+// Nav shrinks on scroll
+(function () {
+  var w = document.querySelector('.nav-wrap'); if (!w) return;
+  var on = false;
+  function f() { var s = window.scrollY > 40; if (s !== on) { on = s; w.classList.toggle('scrolled', s); } }
+  window.addEventListener('scroll', f, { passive: true }); f();
+})();
+
+// When-in-view helper
+function inView(el, cb, margin) {
+  if (!el) return;
+  if (!('IntersectionObserver' in window)) { cb(); return; }
+  var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); cb(); } }, { rootMargin: margin || '0px 0px -15% 0px' });
+  io.observe(el);
+}
+
+// Stats count up
+(function () {
+  var dts = document.querySelectorAll('.stats dt');
+  if (!dts.length || REDUCED) return;
+  inView(document.querySelector('.stats'), function () {
+    dts.forEach(function (dt) {
+      var raw = dt.textContent.trim(), m = raw.match(/^([\d.]+)(.*)$/); if (!m) return;
+      var target = parseFloat(m[1]), suf = m[2], dec = (m[1].split('.')[1] || '').length, t0 = null, D = 1600;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / D, 1), e = 1 - Math.pow(1 - p, 3);
+        dt.textContent = (target * e).toFixed(dec) + suf;
+        if (p < 1) requestAnimationFrame(step); else dt.textContent = raw;
+      }
+      dt.textContent = (0).toFixed(dec) + suf;
+      requestAnimationFrame(step);
+    });
+  });
+})();
+
+// Lead -> Emma calling -> booked demo (loops while on screen)
+(function () {
+  var flow = document.getElementById('flow'); if (!flow) return;
+  var steps = flow.querySelectorAll('.fs'), v2 = flow.querySelector('.fs2 .fs-v'), timer;
+  if (REDUCED) { flow.classList.add('static'); return; }
+  var visible = false, running = false;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function count(from, to, ms) {
+    return new Promise(function (res) {
+      var t0 = null;
+      function s(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / ms, 1); timer.textContent = Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(s); else res(); }
+      requestAnimationFrame(s);
+    });
+  }
+  async function loop() {
+    if (running) return; running = true;
+    while (visible) {
+      steps.forEach(function (s) { s.classList.remove('on'); }); v2.innerHTML = 'Dialling in <b class="fs-timer">30</b>s'; timer = v2.querySelector('.fs-timer');
+      await wait(500); steps[0].classList.add('on');
+      await wait(1100); steps[1].classList.add('on');
+      await count(30, 0, 1800); v2.textContent = 'On the phone with them';
+      await wait(300); steps[2].classList.add('on');
+      await wait(2600);
+    }
+    running = false;
+  }
+  if (!('IntersectionObserver' in window)) { flow.classList.add('static'); return; }
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) loop(); }, { threshold: .3 }).observe(flow);
+})();
+
+// Do-the-sum calculator (reader's own numbers only)
+(function () {
+  var L = document.getElementById('sumLeads'), R = document.getElementById('sumRate'), S = document.getElementById('sumSale'), out = document.getElementById('sumOut');
+  if (!L || !R || !S || !out) return;
+  var idle = out.innerHTML;
+  function calc() {
+    var l = parseFloat(L.value), r = parseFloat(R.value), s = parseFloat(S.value);
+    if ([l, r, s].some(function (v) { return isNaN(v) || v < 0; }) || r > 100) { out.innerHTML = idle; return; }
+    var lost = l * (r / 100) * s, sales = l * (r / 100);
+    out.innerHTML = '<b>$' + Math.round(lost).toLocaleString() + '</b>That\'s about ' + (Math.round(sales * 10) / 10) + ' sales that may have gone to whoever called first.';
+  }
+  [L, R, S].forEach(function (i) { i.addEventListener('input', calc); });
+})();
+
+// FAQ: one open at a time
+(function () {
+  var ds = document.querySelectorAll('.faq details');
+  ds.forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; }); });
+  });
 })();

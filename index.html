@@ -35,8 +35,8 @@
 <section class="hero" id="top">
   <div class="glow glow-hero" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <h1 class="display"><span class="d1">The most&nbsp;natural</span>
-      <em>AI Voice Agent.</em>
+    <h1 class="display"><span class="d1">The most <em>natural</em></span>
+      <span class="d2">AI Voice Agent.</span>
       <span class="d3">Built bespoke. Backed by real people.</span></h1>
     <p class="lead">Emma rings every new lead back in 30 seconds, takes your inbound calls and books the right ones into your calendar. And a real person checks her calls every day.</p>
     <div class="btn-row center">
@@ -44,7 +44,7 @@
       <a class="btn btn-light" href="#call">Hear a real call first <span class="chev" aria-hidden="true"></span></a>
     </div>
     <p class="micro">Makes calls and takes them &middot; Live in 10 days &middot; Not metered &middot; No lock-in, 30 days' notice</p>
-    <a class="humans" href="#people"><span class="humans-av" aria-hidden="true">D</span><span>Meet Deb, <strong>the real person behind Emma</strong> &rarr;</span></a>
+    <a class="humans" href="#people"><span class="humans-av" aria-hidden="true">D</span><span>Meet Deb, <strong>the real person behind Emma</strong>&nbsp;&rarr;</span></a>
 
     <div class="call-card reveal" id="call">
       <div class="call-head">
@@ -70,7 +70,7 @@
   <div class="container">
     <div class="glow-panel">
       <div class="optin-head">
-        <h2 class="h2">Don't take our word for it. <em>Take her call.</em></h2>
+        <h2 class="h2">Don't take our word for it. Take her <em>call.</em></h2>
         <p class="sub">Leave your details and Emma rings you in about 30 seconds. Talk to her like an enquiry that just came in. If she can't keep up, you've lost 30 seconds. If she can, stay on, and you'll get an honest answer on whether she fits.</p>
       </div>
       <div class="optin-grid">
@@ -102,7 +102,7 @@
 <!-- STATS -->
 <section class="section stats-sec" id="results">
   <div class="container">
-    <h2 class="h2 center">Three businesses. 30 days. <em>180 appointments booked.</em></h2>
+    <h2 class="h2 center">Three businesses. 30 days. 180 appointments <em>booked.</em></h2>
     <dl class="stats">
       <div><dt>497</dt><dd>Leads</dd></div>
       <div><dt>393</dt><dd>Calls made</dd></div>
@@ -133,7 +133,7 @@
 <!-- PEOPLE -->
 <section class="section people-sec" id="people">
   <div class="container">
-    <h2 class="h2 center">Meet the people <em>behind Emma</em></h2>
+    <h2 class="h2 center">Meet the people <em>behind</em> Emma</h2>
     <p class="sub center">Most AI voice agent websites lead with the AI and you never see who's behind it. Here's who's behind Emma.</p>
     <div class="people-card reveal">
       <div class="people-photo placeholder" role="note">
@@ -156,7 +156,7 @@
 <!-- VOICE -->
 <section class="section voice-sec">
   <div class="container">
-    <h2 class="h2 center">Built bespoke for your business. <em>Sounds like a real person.</em></h2>
+    <h2 class="h2 center">Built bespoke for your business. Sounds like a <em>real</em> person.</h2>
     <p class="sub center">Emma isn't an off-the-shelf bot with your logo on it. And the feedback we keep hearing is that she's one of the best AI voice agents on the market.</p>
     <ul class="voice">
       <li class="reveal"><h3>Built around you</h3><p>Your offer, your questions, your objections and what she must never say. No two Emmas are the same.</p></li>
@@ -175,7 +175,7 @@
 <!-- PAIN -->
 <section class="section pain-sec">
   <div class="container">
-    <h2 class="h2 center">Your leads aren't broken. <em>Your response is.</em></h2>
+    <h2 class="h2 center">Your leads aren't broken. Your <em>response</em> is.</h2>
     <p class="sub center">If you're spending real money on leads, some of these will sting.</p>
     <ul class="pains">
       <li class="reveal"><h3>7pm Friday</h3><p>The enquiry lands and sits there until Monday. By then they've booked someone else.</p></li>
@@ -185,9 +185,15 @@
       <li class="reveal"><h3>The old list</h3><p>Hundreds of enquiries you paid for. Nobody's opened it since March.</p></li>
       <li class="reveal"><h3>9pm. The phone rings.</h3><p>It's you. Again. Because there's nobody else to do it.</p></li>
     </ul>
-    <div class="sum-card reveal">
+    <div class="sum-card reveal" id="sum">
       <p class="sum-label">Do the sum</p>
-      <p>Count last month's leads that didn't get a call inside five minutes. Multiply by your close rate, then by your average sale. <strong>That's what slow follow-up cost you last month.</strong></p>
+      <p>Put in your own numbers from last month. Nothing leaves this page.</p>
+      <div class="sum-grid">
+        <label><span>Leads that didn't get a call inside five minutes</span><input type="number" inputmode="numeric" min="0" id="sumLeads" placeholder="e.g. 40"></label>
+        <label><span>Your close rate (%)</span><input type="number" inputmode="decimal" min="0" max="100" step="any" id="sumRate" placeholder="e.g. 20"></label>
+        <label><span>Your average sale ($)</span><input type="number" inputmode="numeric" min="0" id="sumSale" placeholder="e.g. 5000"></label>
+      </div>
+      <p class="sum-out" id="sumOut" aria-live="polite">Fill in all three to see what slow follow-up may have cost you last month.</p>
     </div>
     <p class="pain-close center">None of that is a lead problem. It's a speed and follow-up problem. <strong>That's the one Emma fixes.</strong></p>
   </div>
@@ -221,8 +227,18 @@
   </div>
 
   <div class="container intro">
-    <h2 class="h2 center">She makes the calls. <em>She takes the calls.</em></h2>
+    <h2 class="h2 center">She makes the calls. She <em>takes</em> the calls.</h2>
     <p class="sub center">Most tools do one slice of this. Emma does the whole job, from the first ring to the booked appointment. The only call she won't make is your closing call. That one's yours.</p>
+    <div class="flow reveal" id="flow" aria-label="Example: a new lead comes in, Emma calls within 30 seconds, and the appointment is booked">
+      <p class="flow-tag">Example of one lead</p>
+      <ol class="flow-steps">
+        <li class="fs fs1"><span class="fs-ico" aria-hidden="true">&#9993;</span><span class="fs-k">New lead</span><span class="fs-v">Form filled in, 9:12pm</span></li>
+        <li class="fs-arrow" aria-hidden="true"></li>
+        <li class="fs fs2"><span class="fs-ico" aria-hidden="true">&#9742;</span><span class="fs-k">Emma calling</span><span class="fs-v">Dialling in <b class="fs-timer">30</b>s</span></li>
+        <li class="fs-arrow" aria-hidden="true"></li>
+        <li class="fs fs3"><span class="fs-ico" aria-hidden="true">&#10003;</span><span class="fs-k">Booked</span><span class="fs-v">In your calendar</span></li>
+      </ol>
+    </div>
     <div class="jobs">
       <div class="job-col reveal">
         <p class="job-tag out">Outbound</p>
@@ -237,7 +253,7 @@
     </div>
 
     <div class="compare reveal" id="compare">
-      <h3 class="compare-h">Answering the phone isn't the job. <em>Turning every lead into a booking is.</em></h3>
+      <h3 class="compare-h">Answering the phone isn't the job. Turning every lead into a <em>booking</em> is.</h3>
       <div class="compare-grid">
         <div class="cmp-col cmp-them">
           <p class="cmp-tag">An AI that answers</p>
@@ -269,7 +285,7 @@
     <article class="feature reveal">
       <div class="f-copy">
         <p class="f-eyebrow"><span class="ico">&#8599;</span> Outbound &middot; New leads</p>
-        <h3 class="h3">First one back wins the job. <em>Now that's you, every time.</em></h3>
+        <h3 class="h3">First one back wins the job. Now that's <em>you</em>, every time.</h3>
         <p>Buyers enquire with a few businesses at once. Emma rings every new lead within 30 seconds, nights and weekends included, has a real conversation and books the right ones straight into your calendar.</p>
         <a class="btn btn-light btn-sm" href="#opt-in">Have Emma call me <span class="chev" aria-hidden="true"></span></a>
       </div>
@@ -292,7 +308,7 @@
     <article class="feature flip reveal">
       <div class="f-copy">
         <p class="f-eyebrow"><span class="ico">&#8599;</span> Outbound &middot; Confirmations and no-shows</p>
-        <h3 class="h3">Stop paying for <em>empty appointments</em></h3>
+        <h3 class="h3">Stop paying for <em>empty</em> appointments</h3>
         <p>Emma rings to confirm every booking, calls people back when they ask her to and chases the no-shows to rebook them. An email or a text is easy to ignore. A friendly phone call a couple of hours later usually isn't.</p>
         <a class="btn btn-light btn-sm" href="#opt-in">Have Emma call me <span class="chev" aria-hidden="true"></span></a>
       </div>
@@ -311,7 +327,7 @@
     <article class="feature reveal">
       <div class="f-copy">
         <p class="f-eyebrow"><span class="ico">&#8599;</span> Outbound &middot; Old lead lists</p>
-        <h3 class="h3">You already paid for these leads. <em>Let's go get them.</em></h3>
+        <h3 class="h3">You already paid for these leads. Let's go <em>get</em> them.</h3>
         <p>Every enquiry nobody got back to is still sitting in your CRM. Emma works through the list and books the ones still keen. She only contacts people who opted in. She's not a cold caller, and we won't set her up as one.</p>
         <a class="btn btn-light btn-sm" href="#opt-in">Have Emma call me <span class="chev" aria-hidden="true"></span></a>
       </div>
@@ -326,7 +342,7 @@
     <article class="feature flip reveal">
       <div class="f-copy">
         <p class="f-eyebrow in"><span class="ico">&#8601;</span> Inbound &middot; Phone calls</p>
-        <h3 class="h3">When leads ring you, <em>she picks up</em></h3>
+        <h3 class="h3">When leads ring you, she picks up</h3>
         <p>Emma answers your phone the same way she makes her calls: she qualifies, books and hands off to a person when asked. Hundreds of calls at once, so nobody waits and nobody hits voicemail.</p>
         <a class="btn btn-light btn-sm" href="#opt-in">Have Emma call me <span class="chev" aria-hidden="true"></span></a>
       </div>
@@ -340,7 +356,7 @@
     <article class="feature reveal">
       <div class="f-copy">
         <p class="f-eyebrow in"><span class="ico">&#8601;</span> Inbound &middot; Webchat and DMs</p>
-        <h3 class="h3">Answer the DM <em>before they scroll on</em></h3>
+        <h3 class="h3">Answer the DM before they <em>scroll</em> on</h3>
         <p>Not everyone wants a phone call. Emma runs your webchat and replies to Facebook and Instagram DMs, including messages from your Meta ads, and books them in right there.</p>
         <a class="btn btn-light btn-sm" href="#opt-in">Have Emma call me <span class="chev" aria-hidden="true"></span></a>
       </div>
@@ -360,7 +376,7 @@
 <section class="section">
   <div class="container split">
     <div>
-      <h2 class="h2">Plugs into <em>the tools you already run</em></h2>
+      <h2 class="h2">Plugs into the tools you <em>already</em> run</h2>
       <p class="sub">Bookings land on the calendar your team already uses. Leads flow in from your forms and CRM. Nothing to rebuild, nothing new to learn.</p>
     </div>
     <div class="tools-card">
@@ -374,7 +390,7 @@
 <!-- FIT -->
 <section class="section" id="fit">
   <div class="container">
-    <h2 class="h2 center">Emma isn't for everyone. <em>That's on purpose.</em></h2>
+    <h2 class="h2 center">Emma isn't for everyone. That's on <em>purpose.</em></h2>
     <p class="sub center">We'd rather tell you no on the first call than have you find out in month two.</p>
     <div class="fit">
       <div class="fit-col yes reveal">
@@ -406,7 +422,7 @@
 <!-- HOW IT WORKS -->
 <section class="section" id="how">
   <div class="container">
-    <h2 class="h2 center">Live in 10 days. <em>You don't build a thing.</em></h2>
+    <h2 class="h2 center">Live in 10 days. You don't build a <em>thing.</em></h2>
     <p class="sub center">Our team sets her up with you. No software to learn, no scripts to write.</p>
     <ol class="steps three">
       <li class="reveal"><span class="n">01</span><h3>We do your numbers first</h3><p>Enquiries, booking rate, close rate, average sale. If she won't pay for herself in month one, we'll tell you, and leave it there.</p></li>
@@ -419,7 +435,7 @@
 <!-- INDUSTRIES -->
 <section class="section">
   <div class="container">
-    <h2 class="h2">Built for businesses where <em>every sale starts with a conversation</em></h2>
+    <h2 class="h2">Built for businesses where every sale starts with a <em>conversation</em></h2>
     <p class="sub">Anywhere enquiries come in and someone has to talk to them before they buy.</p>
     <ul class="industries">
       <li class="g1"><h3>Solar and battery</h3><p>Quote requests called back before the next installer rings.</p></li>
@@ -436,7 +452,7 @@
 <!-- TESTIMONIAL -->
 <section class="section warm" id="testimonial">
   <div class="container">
-    <h2 class="h2 center">Pat's back on the dock. <em>Emma's on the phones.</em></h2>
+    <h2 class="h2 center">Pat's back on the dock. Emma's on the <em>phones.</em></h2>
     <div class="testimonial">
       <div class="video-card">
         <video controls preload="none" playsinline poster="assets/pat.jpg">
@@ -459,7 +475,7 @@
 <!-- FAQ -->
 <section class="section" id="faq">
   <div class="container narrow">
-    <h2 class="h2 center">Straight answers <em>before you talk to us</em></h2>
+    <h2 class="h2 center">Straight answers before you talk to us</h2>
     <div class="faq">
       <details open><summary>Is Emma just an AI receptionist?</summary><p>No. She's an AI Sales Agent, and most of her work is outbound: ringing new leads within 30 seconds, confirming appointments, chasing no-shows, calling back when asked and working your old lists. She also answers your phone, webchat and DMs.</p></details>
       <details><summary>Will my leads know she's AI?</summary><p>Yes. She tells people she's AI. When they ask, she says so, and they keep talking.</p></details>
@@ -480,7 +496,7 @@
   <div class="container">
     <div class="promise-card">
       <div>
-        <h2 class="h2">The fine print, <em>up front</em></h2>
+        <h2 class="h2">The fine print, up <em>front</em></h2>
         <p class="sub">We'd rather tell you now than have you find out later.</p>
       </div>
       <ul class="ticks">
@@ -499,7 +515,7 @@
 <section class="section">
   <div class="container">
     <div class="glow-panel final">
-      <h2 class="display-sm">Still reading? <em>Emma'd rather be calling you.</em></h2>
+      <h2 class="display-sm">Still reading? Emma'd rather be <em>calling</em> you.</h2>
       <p class="sub center">Leave your details and she'll ring in about 30 seconds. About 10 minutes on the phone, and an honest answer either way.</p>
       <div class="btn-row center"><a class="btn btn-dark" href="#opt-in">Have Emma call me <span class="chev" aria-hidden="true"></span></a></div>
     </div>
