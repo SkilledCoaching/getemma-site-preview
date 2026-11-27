@@ -140,6 +140,27 @@ em{font-style:italic;font-weight:500}
 .pain-close{max-width:640px;margin:32px auto 0;font-size:1.08rem;color:var(--ink-2)}
 .pain-close strong{color:var(--ink)}
 
+.sum-card{max-width:720px;margin:32px auto 0;background:var(--ink);color:#e9e6f5;border-radius:20px;padding:24px 26px}
+.sum-card p{margin:0;font-size:1rem}
+.sum-card strong{color:#fff}
+.sum-card .sum-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9b8ff;margin-bottom:8px}
+
+/* compare */
+.compare{max-width:920px;margin:48px auto 0;text-align:left}
+.compare-h{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;text-align:center;max-width:680px;margin:0 auto 22px}
+.compare-grid{display:grid;gap:14px}
+.cmp-col{border-radius:20px;padding:24px}
+.cmp-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cmp-col li{position:relative;padding-left:30px;font-size:.96rem}
+.cmp-col li::before{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.cmp-tag{margin:0 0 14px;font-family:var(--f-head);font-weight:600;font-size:1.1rem;color:var(--ink)}
+.cmp-them{background:#fff;border:1px solid var(--line)}
+.cmp-them li{color:var(--muted)}
+.cmp-them li::before{content:"\2013";background:#eeedf3;color:var(--muted)}
+.cmp-emma{background:linear-gradient(160deg,#f1ebff,#ffeef6);border:1px solid #e3dbff}
+.cmp-emma li{color:var(--ink)}
+.cmp-emma li::before{content:"\2713";background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff}
+
 /* jobs */
 .jobs{display:grid;gap:16px;max-width:880px;margin:36px auto 0;text-align:left}
 .job-col{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -303,6 +324,7 @@ em{font-style:italic;font-weight:500}
   .pains{grid-template-columns:repeat(3,1fr)}
   .jobs{grid-template-columns:1fr 1fr}
   .fit{grid-template-columns:1fr 1fr}
+  .compare-grid{grid-template-columns:1fr 1fr}
   .industries{grid-template-columns:repeat(3,1fr)}
   .industries li{min-height:240px}
   .testimonial{grid-template-columns:420px 1fr;gap:40px;align-items:center}
