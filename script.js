@@ -158,7 +158,7 @@ function inView(el, cb, margin) {
   async function loop() {
     if (running) return; running = true;
     while (visible) {
-      steps.forEach(function (s) { s.classList.remove('on'); }); v2.innerHTML = 'Dialling in <b class="fs-timer">30</b>s'; timer = v2.querySelector('.fs-timer');
+      steps.forEach(function (s) { s.classList.remove('on'); }); v2.innerHTML = 'On it in <b class="fs-timer">30</b>s'; timer = v2.querySelector('.fs-timer');
       await wait(500); steps[0].classList.add('on');
       await wait(1100); steps[1].classList.add('on');
       await count(30, 0, 1800); v2.textContent = 'On the phone with them';
