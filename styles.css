@@ -1,6 +1,6 @@
 :root{
   --ink:#170b33; --ink-2:#3a3550; --muted:#6b6880; --line:#ecebf2;
-  --bg:#fff; --warm:#f8f8fc; --purple:#6d4aff; --pink:#e8318a;
+  --bg:#fff; --warm:#fff; --purple:#6d4aff; --pink:#e8318a;
   --lav:#f1ecff; --glow1:#c9b8ff; --glow2:#ffc4e1;
   --r:16px; --r-lg:28px;
   --f-head:"Schibsted Grotesk",system-ui,sans-serif;
